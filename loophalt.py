@@ -2114,10 +2114,10 @@ def rule_SEC001(ctx):
 
 
 _SEC002_PATS = {
-        "js": [re.compile(r"(?i)(?<![A-Za-z0-9])(passw(or)?d|passwd|pwd)(?![A-Za-z])\s*[:=]\s*['\"]([^'\"\s]{4,})['\"]")],
-        "py": [re.compile(r"(?i)(?<![A-Za-z0-9])(passw(or)?d|passwd|pwd)(?![A-Za-z])\s*=\s*['\"]([^'\"\s]{4,})['\"]")],
-        "go": [re.compile(r"(?i)(?<![A-Za-z0-9])(passw(or)?d|passwd|pwd)(?![A-Za-z])\s*[:=]\s*\"([^\"]{4,})\"")],
-        "php": [re.compile(r"(?i)(?<![A-Za-z0-9])(passw(or)?d|passwd|pwd)(?![A-Za-z])\s*=>?\s*['\"]([^'\"\s]{4,})['\"]")],
+        "js": [re.compile(r"(?i)(?<![A-Za-z0-9])(passw(or)?d|pwd)(?![A-Za-z])\s*[:=]\s*['\"]([^'\"\s]{4,})['\"]")],
+        "py": [re.compile(r"(?i)(?<![A-Za-z0-9])(passw(or)?d|pwd)(?![A-Za-z])\s*=\s*['\"]([^'\"\s]{4,})['\"]")],
+        "go": [re.compile(r"(?i)(?<![A-Za-z0-9])(passw(or)?d|pwd)(?![A-Za-z])\s*[:=]\s*\"([^\"]{4,})\"")],
+        "php": [re.compile(r"(?i)(?<![A-Za-z0-9])(passw(or)?d|pwd)(?![A-Za-z])\s*=>?\s*['\"]([^'\"\s]{4,})['\"]")],
     }
 
 
@@ -4265,10 +4265,10 @@ def rule_AUTH001(ctx):
 # ---------------------------------------------------------------------------
 
 _CORS001_PATS = {
-        "js": [re.compile(r"(?i)Access-Control-Allow-Origin['\"]?\s*\]?\s*[,=:]\s*['\"]\*['\"]"),
+        "js": [re.compile(r"(?i)Access-Control-Allow-Origin['\"]?(?:\s*\]\s*|\s*)[,=:]\s*['\"]\*['\"]"),
                re.compile(r"origin\s*:\s*['\"]\*['\"]")],
-        "py": [re.compile(r"(?i)Access-Control-Allow-Origin['\"]?\s*\]?\s*[,=:]\s*['\"]\*['\"]"),
-               re.compile(r"allow_origins\s*=\s*\[[^\]]*\*[^\]]*\]"),
+        "py": [re.compile(r"(?i)Access-Control-Allow-Origin['\"]?(?:\s*\]\s*|\s*)[,=:]\s*['\"]\*['\"]"),
+               re.compile(r"allow_origins\s*=\s*\[[^\]\*]*\*[^\]]*\]"),
                re.compile(r"CORS\s*\([^)]*origins\s*=\s*['\"]\*['\"]")],
         "go": [re.compile(r"Access-Control-Allow-Origin[\"']?\s*[:=]\s*[\"']\*"),
                re.compile(r"AllowedOrigins\s*:\s*\[\]string\{\s*\"\*\"")],
@@ -7447,7 +7447,7 @@ def rule_BIND001(ctx):
 
 _SSH001_PATS = {
         "py": [re.compile(r"\bAutoAddPolicy\b"),
-               re.compile(r"set_missing_host_key_policy\s*\(\s*[^)]*AutoAdd")],
+               re.compile(r"set_missing_host_key_policy\s*\([^)]*AutoAdd")],
         "go": [re.compile(r"\bInsecureIgnoreHostKey\b")],
         "js": [re.compile(r"""StrictHostKeyChecking\s*[:=]\s*['"]?no\b""")],
         "php": [re.compile(r"""StrictHostKeyChecking\s*[:=]\s*['"]?no\b""")],
@@ -7674,7 +7674,7 @@ _CLEAR001_PATS = {
         "js": [re.compile(r"\brequire\s*\(\s*['\"](?:ftp|telnet-client)['\"]\s*\)"),
                re.compile(r"\bfrom\s+['\"](?:ftp|telnet-client)['\"]")],
         "go": [re.compile(r"\"net/textproto\".*telnet|\"github\.com/.*telnet")],
-        "rb": [re.compile(r"\brequire\s*\(?\s*['\"]net/(?:ftp|telnet)['\"]"),
+        "rb": [re.compile(r"\brequire(?:\s*\(\s*|\s*)['\"]net/(?:ftp|telnet)['\"]"),
                re.compile(r"\bNet::(?:FTP|Telnet)\s*\.\s*(?:new|open)\b")],
     }
 
@@ -7783,8 +7783,8 @@ def rule_DOCK004(ctx):
 
 
 _DOCK005_PATS = {"docker": [
-        re.compile(r"(?i)^\s*RUN\s+.*\bapt-get\s+install\s+[^&;]*\bsudo\b"),
-        re.compile(r"(?i)^\s*RUN\s+.*\bapk\s+add\s+[^&;]*\bsudo\b"),
+        re.compile(r"(?i)^\s*RUN\s.*\bapt-get\s+install\s[^&;]*\bsudo\b"),
+        re.compile(r"(?i)^\s*RUN\s.*\bapk\s+add\s[^&;]*\bsudo\b"),
     ]}
 
 
@@ -7982,7 +7982,7 @@ def rule_KUB004(ctx):
 _XSS007_PATS = {"rb": [
         re.compile(r"\.html_safe\b"),
         re.compile(r"\braw\s*\(\s*(?!['\":%])"),
-        re.compile(r"<%==?\s*[^%]*\.html_safe"),
+        re.compile(r"<%==?[^%]*\.html_safe"),
     ]}
 
 
